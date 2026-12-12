@@ -43,6 +43,23 @@ def run():
     pp=(1+phi)/2;aa=1+t*pp;qq=r-t*pp;ee=phi/pp
     check('attaining_harmonic_mean',1-ee+ee/aa-qq/aa)
     check('attaining_trace',phi*(2/qq+1/qq**2)-4*phi*(r+2-t*phi)/(r+1-t*phi)**2)
+    # Quantitative near-equality stability identities.
+    D_phi=ss+1-(r+1)*H
+    F_phi=4*phi*(ss+2)/(ss+1)**2
+    x_h=H/(1-H); x_star=(ss+1)/(2*t*phi); d_rel=x_h/x_star-1
+    L_star=(H+(1-H)**2/D_phi)/r
+    A_coeff=r*(1/H+r+1)/t
+    scalar_L=(r*(1/H+r+1)*L+1/H-r*H-3)/t
+    check('near_equality_excess_decomposition',
+          scalar_L-F_phi-A_coeff*(L-L_star)-F_phi*d_rel**2/(1-d_rel**2))
+    lam=(1-H)/D_phi
+    check('near_equality_cauchy_expansion',
+          (r*L-H)+lam**2*D_phi-2*lam*(1-H)-r*(L-L_star))
+    eta=sp.symbols('eta', positive=True)
+    k_eta=a-(a-r/q)*eta; ell_eta=1/k_eta
+    U_eta=ell_eta*(r/q-1); V_eta=q+1-(r+1)*ell_eta; g_eta=1-ell_eta
+    check('near_equality_tilt_penalty',
+          U_eta*V_eta-g_eta**2-((a-r/q)/k_eta)**2*eta*(1-eta))
     return {'method':'exact SymPy identities', 'identities':checks,
             'claim_boundary':'The general theorem is proved in manuscript.tex; these checks audit algebra only.'}
 
